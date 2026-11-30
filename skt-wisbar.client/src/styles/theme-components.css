@@ -1,0 +1,122 @@
+/*
+ * WISBAR look for the enterract layout, status and workflow components (theme.css covers the form
+ * controls, overlays, tabs and grids). Same rule as theme.css: every selector starts with `body`.
+ */
+
+/* ---------- panel (cards): a title bar with the classic bevel ---------- */
+body .erp-panel { border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); min-width: 0; }
+body .erp-panel__header {
+  min-height: 48px; padding: 0 var(--space-4); gap: var(--space-2); flex-wrap: wrap;
+  background: var(--panel-head); border-bottom: 1px solid var(--border-strong); box-shadow: inset 1px 1px 0 var(--bevel-hi);
+}
+body .erp-panel__title { font-size: var(--fs-section); line-height: 20px; font-weight: 600; display: flex; align-items: baseline; flex-wrap: wrap; }
+body .erp-panel__actions { margin-left: auto; flex-wrap: wrap; align-items: center; }
+body .erp-panel__body { padding: var(--space-4); }
+body .erp-panel[data-flush] .erp-panel__body { padding: 0; }
+body .erp-panel__footer { padding: var(--space-2) var(--space-4); border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; gap: var(--space-2); align-items: center; }
+body .erp-panel__body > .erp-data-grid { border: 0; }
+
+/* ---------- breadcrumb: small grey trail above the page title ---------- */
+body .erp-breadcrumb { font-size: var(--fs-meta); }
+body .erp-breadcrumb__current { font-weight: 400; color: var(--text-muted); }
+
+/* ---------- KPI strip: square cells; the navy one is yours ---------- */
+body .erp-kpi-card { border: 0; border-radius: 0; background: var(--surface); min-width: 0; }
+body .erp-kpi-card__button, body .erp-kpi-card__content { padding: var(--space-3) var(--space-4); gap: 2px; border-radius: 0; }
+body .erp-kpi-card__button:hover { background: var(--surface-alt); }
+body .erp-kpi-card__label { font-size: var(--fs-meta); font-weight: 600; color: var(--text-muted); }
+body .erp-kpi-card__value { font-size: var(--fs-kpi); line-height: 30px; font-weight: 600; }
+body .erp-kpi-card__footer:empty { display: none; }
+body .erp-kpi-card.wb-kpi-hi, body .erp-kpi-card.wb-kpi-hi .erp-kpi-card__button:hover { background: var(--primary); color: var(--text-on-solid); }
+body .erp-kpi-card.wb-kpi-hi .erp-kpi-card__label, body .erp-kpi-card.wb-kpi-hi .meta { color: var(--shell-muted); }
+
+/* ---------- status tags: square, colour + icon + word ---------- */
+body .erp-status-badge {
+  border-radius: 0; height: 20px; padding: 0 6px 0 4px; gap: 4px; border: 1px solid; font-size: var(--fs-meta); font-weight: 600; line-height: 16px; vertical-align: middle;
+}
+body .erp-status-badge.wb-hue-success { background: var(--success-tint); border-color: var(--success-solid); color: var(--success-text); }
+body .erp-status-badge.wb-hue-warning { background: var(--warning-tint); border-color: var(--warning-solid); color: var(--warning-text); }
+body .erp-status-badge.wb-hue-danger { background: var(--danger-tint); border-color: var(--danger-solid); color: var(--danger-text); }
+body .erp-status-badge.wb-hue-info { background: var(--info-tint); border-color: var(--info-solid); color: var(--info-text); }
+body .erp-status-badge.wb-hue-neutral { background: var(--neutral-tint); border-color: var(--neutral-solid); color: var(--neutral-text); }
+body .erp-status-badge.wb-hue-signed { background: var(--signed-tint); border-color: var(--signed-solid); color: var(--signed-text); }
+body .erp-status-badge.wb-hue-teal { background: var(--teal-tint); border-color: var(--teal-solid); color: var(--teal-text); }
+body .erp-status-badge[data-tone="neutral"]:not([class*="wb-hue"]) { background: var(--neutral-tint); border-color: var(--border); color: var(--neutral-text); }
+
+/* ---------- quick filter: a row of raised toggle buttons; the chosen one is navy ---------- */
+body .erp-quick-filter { gap: 0; display: inline-flex; border: 1px solid var(--border-strong); background: var(--surface-alt); }
+body .erp-quick-filter__chip {
+  border: 0; border-right: 1px solid var(--border-strong); border-radius: 0; height: var(--input-h-sm); padding: 0 14px;
+  background: transparent; box-shadow: var(--raised); font-size: var(--fs-cell); font-weight: 500; color: var(--text);
+}
+body .erp-quick-filter__chip:last-child { border-right: 0; }
+body .erp-quick-filter__chip:hover { background: #fafbfc; }
+body .erp-quick-filter__chip[aria-pressed="true"], body .erp-quick-filter__chip[aria-pressed="true"]:hover {
+  background: var(--primary); color: var(--text-on-solid); border-color: var(--border-strong); box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+body .erp-quick-filter__count { border-radius: 0; background: var(--neutral-tint); color: var(--neutral-text); font-weight: 600; }
+body .erp-quick-filter__chip[aria-pressed="true"] .erp-quick-filter__count { background: rgba(255, 255, 255, 0.2); color: var(--text-on-solid); }
+
+/* ---------- workflow stages: square markers, green when done ---------- */
+body .erp-workflow-stages { font-size: var(--fs-cell); }
+body .erp-workflow-stages__step { white-space: nowrap; gap: 8px; padding-right: 10px; }
+body .erp-workflow-stages[data-orientation="horizontal"] .erp-workflow-stages__step:not(:last-child)::after { background: var(--border-strong); margin-left: 2px; }
+body .erp-workflow-stages[data-orientation="horizontal"] .erp-workflow-stages__step[data-state="complete"]:not(:last-child)::after { background: var(--success-solid); }
+body .erp-workflow-stages__marker { border-radius: 0; width: 22px; height: 22px; border-color: var(--border-strong); color: var(--text-muted); }
+body .erp-workflow-stages__step[data-state="complete"] .erp-workflow-stages__marker { background: var(--success-solid); border-color: var(--success-solid); color: #fff; }
+body .erp-workflow-stages__step[data-state="current"] { color: var(--text); font-weight: 600; }
+body .erp-workflow-stages__step[data-state="current"] .erp-workflow-stages__marker { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ---------- progress bars: sunken square track ---------- */
+body .erp-progress { --erp-progress-color: var(--info-solid); font-size: var(--fs-meta); }
+body .erp-progress[data-tone="success"] { --erp-progress-color: var(--success-solid); }
+body .erp-progress[data-tone="warning"] { --erp-progress-color: var(--warning-solid); }
+body .erp-progress[data-tone="danger"] { --erp-progress-color: var(--danger-solid); }
+body .erp-progress__track { border-radius: 0; height: 10px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--sunken); }
+body .erp-progress[data-size="sm"] .erp-progress__track { height: 10px; }
+body .erp-progress__bar { border-radius: 0; }
+
+/* ---------- dashboard widgets: the same title bar as panels ---------- */
+body .erp-widget { border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); }
+body .erp-widget__header { padding: 8px var(--space-4); min-height: 48px; align-items: center; background: var(--panel-head); border-bottom: 1px solid var(--border-strong); box-shadow: inset 1px 1px 0 var(--bevel-hi); }
+body .erp-widget__title { font-size: var(--fs-section); font-weight: 600; }
+body .erp-widget__subtitle { font-size: var(--fs-meta); color: var(--text-muted); }
+body .erp-widget__body { padding: 0; }
+body .erp-widget__body > .erp-alert { margin: var(--space-3) var(--space-4); }
+
+/* ---------- summary card and labelled values ---------- */
+body .erp-summary-card { border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); padding: 0; }
+body .erp-summary-card__header {
+  min-height: 48px; padding: 0 var(--space-4); margin: 0; display: flex; align-items: center; gap: var(--space-2);
+  background: var(--panel-head); border-bottom: 1px solid var(--border-strong); box-shadow: inset 1px 1px 0 var(--bevel-hi);
+}
+body .erp-summary-card__title { font-size: var(--fs-section); font-weight: 600; }
+body .erp-summary-card__items { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-3); padding: var(--space-4); margin: 0; }
+body .erp-summary-card__items .erp-value-display { border: 1px solid var(--border-strong); padding: 8px 12px; box-shadow: var(--sunken); }
+body .erp-summary-card__items .erp-value-display__value { font-size: 20px; font-weight: 600; }
+body .erp-value-display__label { font-size: var(--fs-meta); color: var(--text-muted); }
+body .erp-value-display__value { font-weight: 600; }
+
+/* ---------- alerts: the signed lock bar is purple ---------- */
+body .erp-alert.wb-signed { background: var(--signed-tint); border-color: var(--signed-solid); color: var(--signed-text); }
+
+/* ---------- counts, tags, menus, sections, links ---------- */
+body .erp-badge { border-radius: 0; font-weight: 600; }
+body .erp-badge[data-tone="danger"] { background: var(--danger-solid); color: #fff; }
+body .erp-tag { border-radius: 0; }
+body .erp-menu { border: 1px solid var(--border-strong); border-radius: 0; box-shadow: var(--shadow-pop); padding: 2px; min-width: 260px; }
+body .erp-menu__item { min-height: 44px; border-radius: 0; font-size: var(--fs-cell); }
+body .erp-menu__item[data-active], body .erp-menu__item:hover:not([aria-disabled="true"]) { background: var(--primary); color: var(--text-on-solid); }
+body .erp-menu__item[aria-disabled="true"] { opacity: 1; color: var(--text-muted); background: var(--surface-alt); font-size: var(--fs-meta); }
+body .erp-section__title { font-size: var(--fs-body); font-weight: 600; }
+body .erp-form__summary { grid-column: 1 / -1; }
+body .erp-link { color: var(--primary); text-decoration: none; }
+body .erp-link:hover { color: var(--primary-hover); text-decoration: underline; }
+body .erp-icon-button { width: var(--input-h); padding: 0; }
+body .erp-icon-button[data-size="sm"] { width: var(--input-h-sm); }
+body .erp-search-field { min-width: 0; }
+
+/* read-only tables (ListGrid / DataTable): the active-cell ring only while the table has focus; no empty status bar */
+body .wb-table:not(:focus-within) .erp-data-grid__cell { box-shadow: none !important; outline: 0 !important; }
+body .erp-data-grid__statusbar:has(> .erp-data-grid__message:empty:only-child) { display: none; }
+body .erp-status-badge__dot { display: none; }

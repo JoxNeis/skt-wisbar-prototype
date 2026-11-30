@@ -1,0 +1,151 @@
+/*
+ * enterract themed as WISBAR. The --erp-* tokens take the WISBAR values from tokens.css, and the rules
+ * below give the library controls the same classic desktop look as the rest of the app: square corners,
+ * raised buttons, sunken fields, title bars on overlays and a navy selection.
+ * Every rule is prefixed with `body` so it wins over the library's single-class rules, also inside portals.
+ */
+html:root {
+  --erp-font-family: var(--font-ui);
+  --erp-font-family-mono: var(--font-code);
+  --erp-font-size-xs: 11px;
+  --erp-font-size-sm: var(--fs-cell);
+  --erp-font-size: var(--fs-body);
+  --erp-font-size-lg: 15px;
+  --erp-font-size-xl: var(--fs-title);
+  --erp-font-size-2xl: var(--fs-kpi);
+  --erp-line-height: 20px;
+
+  --erp-color-text: var(--text);
+  --erp-color-text-muted: var(--text-muted);
+  --erp-color-text-inverse: var(--text-on-solid);
+  --erp-color-bg: var(--surface);
+  --erp-color-bg-subtle: var(--surface-alt);
+  --erp-color-bg-muted: var(--panel-head);
+  --erp-color-bg-hover: #fafbfc;
+  --erp-color-bg-readonly: var(--surface-alt);
+  --erp-color-border: var(--border-strong);
+  --erp-color-border-subtle: var(--border);
+  --erp-color-border-strong: var(--border-strong);
+
+  --erp-color-primary: var(--primary);
+  --erp-color-primary-hover: var(--primary-hover);
+  --erp-color-primary-subtle: var(--primary-tint);
+  --erp-color-on-primary: var(--text-on-solid);
+
+  --erp-color-danger: var(--danger-solid);
+  --erp-color-danger-hover: var(--danger-text);
+  --erp-color-danger-subtle: var(--danger-tint);
+  --erp-color-warning: var(--warning-solid);
+  --erp-color-warning-subtle: var(--warning-tint);
+  --erp-color-success: var(--success-solid);
+  --erp-color-success-subtle: var(--success-tint);
+  --erp-color-info: var(--info-solid);
+  --erp-color-info-subtle: var(--info-tint);
+
+  --erp-color-focus: var(--primary);
+  --erp-focus-ring: 0 0 0 1px var(--primary);
+  --erp-color-changed: var(--warning-tint);
+  --erp-color-added: var(--success-tint);
+  --erp-color-selected: var(--primary-tint);
+
+  --erp-radius-sm: 0;
+  --erp-radius: 0;
+  --erp-radius-lg: 0;
+  --erp-radius-pill: 0;
+  --erp-font-weight-bold: 600;
+
+  --erp-control-height: var(--input-h);
+  --erp-control-height-sm: var(--input-h-sm);
+  --erp-control-padding-x: var(--space-3);
+  --erp-control-padding-x-sm: var(--space-2);
+
+  --erp-shadow-sm: none;
+  --erp-shadow-popover: var(--shadow-pop);
+  --erp-shadow-overlay: var(--shadow-pop);
+  --erp-backdrop: rgba(21, 20, 15, 0.38);
+  --erp-z-drawer: 40;
+  --erp-z-popover: 50;
+  --erp-z-toast: 60;
+}
+
+/* ---------- buttons: raised; pressed while held ---------- */
+body .erp-button {
+  min-height: var(--input-h); padding: 0 var(--space-4); font-weight: 500;
+  background: var(--surface-alt); border-color: var(--border-strong); color: var(--text); box-shadow: var(--raised);
+}
+body .erp-button:hover:not(:disabled) { background: #fafbfc; border-color: var(--border-strong); }
+body .erp-button:active:not(:disabled) { background: var(--panel-head); box-shadow: var(--pressed); }
+body .erp-button:focus-visible { box-shadow: var(--raised); outline: 2px dotted var(--text); outline-offset: 2px; }
+body .erp-button[data-size='sm'] { min-height: var(--input-h-sm); padding: 0 var(--space-3); font-size: var(--fs-cell); }
+body .erp-button[data-variant='primary'] {
+  background: var(--primary); color: var(--text-on-solid); border-color: #0d2152;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.28), inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+}
+body .erp-button[data-variant='primary']:hover:not(:disabled) { background: var(--primary-hover); border-color: #0d2152; }
+body .erp-button[data-variant='primary']:active:not(:disabled) { box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.35); }
+body .erp-button[data-variant='danger'] { background: var(--surface-alt); border-color: var(--danger-solid); color: var(--danger-text); box-shadow: var(--raised); }
+body .erp-button[data-variant='danger']:hover:not(:disabled) { background: #fafbfc; border-color: var(--danger-solid); color: var(--danger-text); }
+body .erp-button[data-variant='ghost'] { background: transparent; border-color: transparent; color: var(--primary); box-shadow: none; }
+body .erp-button[data-variant='ghost']:hover:not(:disabled) { background: var(--primary-tint); text-decoration: underline; border-color: transparent; }
+body .erp-button.wb-lg { min-height: var(--touch); padding: 0 var(--space-5); font-size: 15px; }
+body .erp-button.wb-icon-only { width: var(--input-h); padding: 0; }
+body .erp-button.wb-icon-only[data-size='sm'] { width: var(--input-h-sm); }
+
+/* ---------- fields: white and sunken ---------- */
+body .erp-input-shell, body .erp-select__trigger, body .erp-text-area__input {
+  border-color: var(--border-strong); background: var(--surface); box-shadow: var(--sunken);
+}
+body .erp-input-shell:focus-within, body .erp-select__trigger[aria-expanded='true'], body .erp-text-area__input:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary);
+}
+body .erp-input-shell[data-invalid], body .erp-text-area__input[data-invalid] { border-color: var(--danger-solid); box-shadow: 0 0 0 1px var(--danger-solid); }
+body .erp-input-shell[data-readonly], body .erp-select__trigger[data-readonly] { background: var(--surface-alt); border-style: solid; border-color: var(--border); box-shadow: none; color: var(--text-muted); }
+body .erp-input-shell[data-disabled], body .erp-select__trigger[data-disabled] { background: var(--surface-alt); border-color: var(--border); box-shadow: none; color: var(--text-muted); }
+body .erp-input-shell.wb-differs, body .wb-differs .erp-input-shell { box-shadow: inset 4px 0 0 var(--warning-solid); }
+body .erp-form-field { gap: 4px; }
+body .erp-form-field label, body .erp-form-field__label-row { font-size: var(--fs-meta); font-weight: 600; color: var(--text); }
+
+/* ---------- drop-downs: the highlighted option is a navy selection ---------- */
+body .erp-popover, body .erp-lookup__popover { border: 1px solid var(--border-strong); box-shadow: var(--shadow-pop); border-radius: 0; }
+body .erp-listbox__option { min-height: 44px; border-radius: 0; }
+body .erp-listbox__option[data-active], body .erp-listbox__option[data-active] .erp-listbox__description { background: var(--primary); color: var(--text-on-solid); }
+body .erp-lookup__header { background: var(--surface-alt); box-shadow: var(--raised); font-weight: 600; font-size: var(--fs-meta); color: var(--text); }
+body .erp-lookup__row[data-active], body .erp-lookup__row[aria-selected='true'] { background: var(--primary); color: var(--text-on-solid); }
+
+/* ---------- overlays: a title bar, square corners ---------- */
+body .erp-dialog { border: 1px solid var(--border-strong); border-radius: 0; box-shadow: var(--shadow-pop); }
+body .erp-dialog__header {
+  min-height: 56px; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
+  background: var(--panel-head); border-bottom: 1px solid var(--border-strong); box-shadow: inset 1px 1px 0 var(--bevel-hi);
+}
+body .erp-dialog__title { font-size: var(--fs-section); font-weight: 600; }
+body .erp-dialog__body { padding: var(--space-5); }
+body .erp-dialog__footer { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border-strong); background: var(--surface-alt); }
+body .erp-drawer { border-left: 1px solid var(--border-strong); box-shadow: var(--shadow-drawer); border-radius: 0; }
+
+/* ---------- tabs: folder tabs; the current one stands taller and white ---------- */
+body .erp-tabs__list { gap: 2px; align-items: flex-end; border-bottom: 1px solid var(--border-strong); }
+body .erp-tabs__tab {
+  height: 44px; padding: 0 var(--space-5); margin-bottom: -1px; color: var(--text-muted); font-weight: 500;
+  background: var(--surface-alt); border: 1px solid var(--border-strong); box-shadow: inset 1px 1px 0 var(--bevel-hi); border-radius: 0;
+}
+body .erp-tabs__tab:hover { color: var(--text); }
+body .erp-tabs__tab[aria-selected='true'] { height: 48px; color: var(--text); background: var(--surface); border-bottom-color: var(--surface); }
+body .erp-tabs__tab[aria-selected='true']::after { display: none; }
+body .erp-tabs__panel { padding-top: var(--space-4); }
+
+/* ---------- data grid: raised column headers, navy selection ---------- */
+body .erp-data-grid { border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); }
+body .erp-data-grid__header { background: var(--surface-alt); box-shadow: var(--raised); color: var(--text); font-weight: 600; font-size: var(--fs-meta); border-bottom: 1px solid var(--border-strong); }
+body .erp-data-grid__cell { font-size: var(--fs-cell); font-variant-numeric: tabular-nums; }
+body .erp-data-grid__row[aria-selected='true'] td { background: var(--primary-tint); }
+body .erp-data-grid__row:hover td:not([data-in-range]):not([data-changed]) { background: var(--surface-alt); }
+body .erp-data-grid__footer { background: var(--surface-alt); border-top: 1px solid var(--border-strong); }
+
+/* ---------- alerts and toasts: the colour carries the tone ---------- */
+body .erp-alert { border-radius: 0; border: 1px solid; font-size: var(--fs-cell); }
+body .erp-alert__title { font-weight: 600; font-size: var(--fs-cell); }
+body .erp-toast { border-radius: 0; border: 1px solid var(--border-strong); border-left-width: 5px; box-shadow: var(--shadow-pop); }
+
+/* ---------- status badge: a square tag ---------- */
+body .erp-status-badge { border-radius: 0; font-weight: 600; }
