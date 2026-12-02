@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <PackageJsonName Condition="$(PackageJsonName) == ''">skt-wisbar.client</PackageJsonName>
+    <PackageJsonPrivate Condition="$(PackageJsonPrivate) == ''">true</PackageJsonPrivate>
+    <PackageJsonVersion Condition="$(PackageJsonVersion) == ''">0.1.0</PackageJsonVersion>
+    <PackageJsonType Condition="$(PackageJsonType) == ''">module</PackageJsonType>
+    <PackageJsonScriptsDev Condition="$(PackageJsonScriptsDev) == ''">vite</PackageJsonScriptsDev>
+    <PackageJsonScriptsBuild Condition="$(PackageJsonScriptsBuild) == ''">tsc -b &amp;&amp; vite build</PackageJsonScriptsBuild>
+    <PackageJsonScriptsLint Condition="$(PackageJsonScriptsLint) == ''">eslint .</PackageJsonScriptsLint>
+    <PackageJsonScriptsPreview Condition="$(PackageJsonScriptsPreview) == ''">vite preview</PackageJsonScriptsPreview>
+    <PackageJsonScriptsTypecheck Condition="$(PackageJsonScriptsTypecheck) == ''">tsc -b</PackageJsonScriptsTypecheck>
+    <PackageJsonScriptsTest Condition="$(PackageJsonScriptsTest) == ''">node scripts/vitest.mjs run</PackageJsonScriptsTest>
+    <PackageJsonScriptsIcons Condition="$(PackageJsonScriptsIcons) == ''">node scripts/build-icons.mjs</PackageJsonScriptsIcons>
+    <PackageJsonScriptsSchema Condition="$(PackageJsonScriptsSchema) == ''">node scripts/build-schema.mjs</PackageJsonScriptsSchema>
+    <PackageJsonDependenciesFontsourceIbmPlexMono Condition="$(PackageJsonDependenciesFontsourceIbmPlexMono) == ''">^5.3.0</PackageJsonDependenciesFontsourceIbmPlexMono>
+    <PackageJsonDependenciesFontsourceIbmPlexSans Condition="$(PackageJsonDependenciesFontsourceIbmPlexSans) == ''">^5.3.0</PackageJsonDependenciesFontsourceIbmPlexSans>
+    <PackageJsonDependenciesEnterract Condition="$(PackageJsonDependenciesEnterract) == ''">^0.1.1</PackageJsonDependenciesEnterract>
+    <PackageJsonDependenciesReact Condition="$(PackageJsonDependenciesReact) == ''">^19.3.1</PackageJsonDependenciesReact>
+    <PackageJsonDependenciesReactDom Condition="$(PackageJsonDependenciesReactDom) == ''">^19.3.1</PackageJsonDependenciesReactDom>
+    <PackageJsonDependenciesReactRouter Condition="$(PackageJsonDependenciesReactRouter) == ''">^8.5.3</PackageJsonDependenciesReactRouter>
+    <PackageJsonDevdependenciesEslintJs Condition="$(PackageJsonDevdependenciesEslintJs) == ''">^10.0.1</PackageJsonDevdependenciesEslintJs>
+    <PackageJsonDevdependenciesMaterialSymbolsSvg400 Condition="$(PackageJsonDevdependenciesMaterialSymbolsSvg400) == ''">^0.49.0</PackageJsonDevdependenciesMaterialSymbolsSvg400>
+    <PackageJsonDevdependenciesTypesNode Condition="$(PackageJsonDevdependenciesTypesNode) == ''">^26.6.6</PackageJsonDevdependenciesTypesNode>
+    <PackageJsonDevdependenciesTypesReact Condition="$(PackageJsonDevdependenciesTypesReact) == ''">^19.3.0</PackageJsonDevdependenciesTypesReact>
+    <PackageJsonDevdependenciesTypesReactDom Condition="$(PackageJsonDevdependenciesTypesReactDom) == ''">^19.3.0</PackageJsonDevdependenciesTypesReactDom>
+    <PackageJsonDevdependenciesVitejsDevtools Condition="$(PackageJsonDevdependenciesVitejsDevtools) == ''">^0.8.3</PackageJsonDevdependenciesVitejsDevtools>
+    <PackageJsonDevdependenciesVitejsDevtoolsRolldown Condition="$(PackageJsonDevdependenciesVitejsDevtoolsRolldown) == ''">^0.8.3</PackageJsonDevdependenciesVitejsDevtoolsRolldown>
+    <PackageJsonDevdependenciesVitejsDevtoolsVite Condition="$(PackageJsonDevdependenciesVitejsDevtoolsVite) == ''">^0.8.3</PackageJsonDevdependenciesVitejsDevtoolsVite>
+    <PackageJsonDevdependenciesVitejsPluginReact Condition="$(PackageJsonDevdependenciesVitejsPluginReact) == ''">^6.3.0</PackageJsonDevdependenciesVitejsPluginReact>
+    <PackageJsonDevdependenciesEslint Condition="$(PackageJsonDevdependenciesEslint) == ''">^10.15.0</PackageJsonDevdependenciesEslint>
+    <PackageJsonDevdependenciesEslintPluginReactHooks Condition="$(PackageJsonDevdependenciesEslintPluginReactHooks) == ''">^7.1.1</PackageJsonDevdependenciesEslintPluginReactHooks>
+    <PackageJsonDevdependenciesEslintPluginReactRefresh Condition="$(PackageJsonDevdependenciesEslintPluginReactRefresh) == ''">^0.5.8</PackageJsonDevdependenciesEslintPluginReactRefresh>
+    <PackageJsonDevdependenciesGlobals Condition="$(PackageJsonDevdependenciesGlobals) == ''">^17.14.0</PackageJsonDevdependenciesGlobals>
+    <PackageJsonDevdependenciesTypescript Condition="$(PackageJsonDevdependenciesTypescript) == ''">~6.0.3</PackageJsonDevdependenciesTypescript>
+    <PackageJsonDevdependenciesTypescriptEslint Condition="$(PackageJsonDevdependenciesTypescriptEslint) == ''">^8.73.0</PackageJsonDevdependenciesTypescriptEslint>
+    <PackageJsonDevdependenciesVite Condition="$(PackageJsonDevdependenciesVite) == ''">^8.4.0</PackageJsonDevdependenciesVite>
+    <PackageJsonDevdependenciesVitest Condition="$(PackageJsonDevdependenciesVitest) == ''">^5.1.2</PackageJsonDevdependenciesVitest>
+  </PropertyGroup>
+</Project>

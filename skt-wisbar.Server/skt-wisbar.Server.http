@@ -1,0 +1,6 @@
+@skt_wisbar.Server_HostAddress = http://localhost:5265
+
+GET {{skt_wisbar.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

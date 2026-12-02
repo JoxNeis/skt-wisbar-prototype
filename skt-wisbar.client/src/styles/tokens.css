@@ -1,0 +1,76 @@
+/*
+ * WISBAR design tokens. Light mode only: the floor and the offices are lit, and the plan ships one theme.
+ *
+ * Direction: a classic, plain enterprise product. Staff live in tables and sign-offs, so every surface states
+ * what it is.
+ * - White base with cool grey rules and title bars; firm dark lines give panels, fields and headers hard edges.
+ * - Navy is the one identity colour: the application bar, the primary action and the current selection
+ *   (selected nav item, menu highlight, picked row) are solid navy with white text, as selections are in
+ *   desktop ERP clients. Status hues carry meaning only, and are drawn solid enough to read at a glance.
+ * - Subtle bevels mark what you can press: buttons and column headers are raised, fields are sunken. Square corners.
+ * - Shadows only on things that float above the page (menus, drawers, dialogs, toasts).
+ * - Sized for tablets: buttons, fields, table rows and menu items are 44 px tall (36 px for small buttons inside
+ *   rows), the size a fingertip hits reliably; scan fields and large buttons are 52 px.
+ * - IBM Plex Sans / Plex Mono: IBM's own business-software face, with tabular figures; Plex Mono's slashed zero
+ *   keeps 0 and O apart in codes like SJ/KJA/2610/0431 and A-01-B.
+ */
+:root {
+  color-scheme: light;
+
+  /* base */
+  --bg-app: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f2f4f7;
+  --panel-head: #eaedf1;
+  --border: #cbd0d7;
+  --border-strong: #87909c;
+  --text: #121820;
+  --text-muted: #4f5966;
+  --text-on-solid: #ffffff;
+  --primary: #1a3d8f;
+  --primary-hover: #12306f;
+  --primary-tint: #e3eaf7;
+
+  /* bevels: raised for things you press, sunken for things you type into */
+  --bevel-hi: #ffffff;
+  --bevel-lo: #c3c9d1;
+  --raised: inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo);
+  --pressed: inset 1px 1px 0 var(--bevel-lo);
+  --sunken: inset 1px 1px 0 #e1e5ea;
+
+  /* application bar */
+  --shell-bg: #112c63;
+  --shell-raised: #1f3f80;
+  --shell-line: #33549a;
+  --shell-text: #ffffff;
+  --shell-muted: #b9c7e6;
+
+  /* status hues: solid / text / tint */
+  --success-solid: #18753a; --success-text: #0f5a2b; --success-tint: #e1f2e6;
+  --warning-solid: #b06800; --warning-text: #7a4800; --warning-tint: #fff1cc;
+  --danger-solid: #bf1f1c;  --danger-text: #981512;  --danger-tint: #fce4e3;
+  --info-solid: #1e5cc0;    --info-text: #153f8e;    --info-tint: #e3ecfb;
+  --neutral-solid: #5b6370; --neutral-text: #3c434d; --neutral-tint: #edf0f3;
+  --signed-solid: #5a33b5;  --signed-text: #442496;  --signed-tint: #eee8fb;
+  --teal-solid: #006f6d;    --teal-text: #005553;    --teal-tint: #ddf1ef;
+
+  /* type */
+  --font-ui: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, Consolas, 'SFMono-Regular', monospace;
+  --fs-meta: 12px; --fs-cell: 13px; --fs-body: 14px; --fs-section: 14px; --fs-title: 18px; --fs-kpi: 24px;
+
+  /* spacing: 4 px grid */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --page-pad: 24px;
+
+  /* shape */
+  --radius-sm: 0; --radius-md: 0;
+  --row-h: 44px; --row-h-compact: 36px; --input-h: 44px; --input-h-sm: 36px; --touch: 52px;
+  --shadow-pop: 0 3px 10px rgba(18, 24, 32, 0.2);
+  --shadow-drawer: -6px 0 18px rgba(18, 24, 32, 0.16);
+  --focus-ring: 0 0 0 2px var(--primary);
+
+  --sidebar-w: 248px;
+  --rail-w: 64px;
+  --topbar-h: 56px;
+}

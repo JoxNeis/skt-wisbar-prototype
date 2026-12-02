@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="skt-wisbar.client/skt-wisbar.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="skt-wisbar.Server/skt-wisbar.Server.csproj" />
+</Solution>

@@ -1,0 +1,12 @@
+.page { min-height: 100vh; display: grid; place-items: center; background: var(--bg-app); padding: var(--space-4); }
+.column { width: min(480px, 100%); display: flex; flex-direction: column; gap: var(--space-4); }
+
+.panel { background: var(--surface); border: 1px solid var(--border-strong); overflow: hidden; }
+/* same dark bar as the application, so sign-in and the app read as one product */
+.bar { display: flex; align-items: center; gap: 10px; height: var(--topbar-h); padding: 0 var(--space-5); background: var(--shell-bg); color: var(--shell-text); }
+.bar strong { font-size: 15px; letter-spacing: 0.04em; }
+.barSub { font-size: var(--fs-meta); color: var(--shell-muted); }
+.form { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-5); border-top: 1px solid var(--border-strong); background: var(--surface-alt); }
+
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding: 10px var(--space-4); border-bottom: 1px solid var(--border-strong); background: var(--panel-head); box-shadow: inset 1px 1px 0 var(--bevel-hi); }

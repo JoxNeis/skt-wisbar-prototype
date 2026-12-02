@@ -1,0 +1,54 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import './tokens.css';
+@import './theme.css';
+@import './theme-components.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body, #root { height: 100%; }
+/* no double-tap zoom on controls, so taps register at once */
+html { touch-action: manipulation; }
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+input[type='checkbox'], input[type='radio'] { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--primary); }
+label:has(> input[type='checkbox']), label:has(> input[type='radio']) { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; color: var(--primary-hover); }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: var(--fs-title); line-height: 24px; font-weight: 600; }
+h2 { font-size: var(--fs-section); line-height: 20px; font-weight: 600; }
+h3 { font-size: var(--fs-body); line-height: 20px; font-weight: 600; }
+/* the dotted focus rectangle of classic desktop apps: an outline, so it never fights a bevel */
+:focus-visible { outline: 2px dotted var(--text); outline-offset: 2px; }
+
+.num { font-variant-numeric: tabular-nums; }
+.code { font-family: var(--font-code); font-size: 12.5px; }
+.muted { color: var(--text-muted); }
+.meta { font-size: var(--fs-meta); line-height: 16px; color: var(--text-muted); }
+.strong { font-weight: 600; }
+.row { display: flex; align-items: center; gap: var(--space-2); }
+.row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-2); }
+.grow { flex: 1 1 auto; min-width: 0; }
+.right { margin-left: auto; }
+.danger-text { color: var(--danger-text); }
+.success-text { color: var(--success-text); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+::-webkit-scrollbar { width: 12px; height: 12px; background: var(--surface-alt); }
+::-webkit-scrollbar-thumb { background: var(--panel-head); border: 1px solid var(--border-strong); box-shadow: var(--raised); }
+::-webkit-scrollbar-thumb:hover { background: #d9dee5; }

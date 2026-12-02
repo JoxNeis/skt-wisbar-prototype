@@ -1,0 +1,29 @@
+/* enterract WorkflowStages inside the white tracker band */
+.tracker { margin: 0 0 var(--space-4); padding: 10px var(--space-4); background: var(--surface); border: 1px solid var(--border-strong); overflow-x: auto; }
+
+.lockBar { margin-bottom: var(--space-4); }
+.hash { font-family: var(--font-code); font-size: 11px; opacity: .8; }
+
+.qstrip { min-width: 0; }
+
+.headGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3) var(--space-4); }
+
+.differs { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--warning-text); background: var(--warning-tint); border: 1px solid var(--warning-solid); padding: 0 6px; margin-left: 6px; }
+
+.signBox { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.signWho { display: flex; align-items: center; gap: var(--space-2); }
+.avatar { width: 32px; height: 32px; display: grid; place-items: center; background: var(--primary-tint); color: var(--primary); border: 1px solid var(--border-strong); font-size: 11px; font-weight: 600; flex: none; }
+
+.files { display: flex; flex-direction: column; gap: 6px; }
+.file { display: flex; align-items: center; gap: var(--space-2); padding: 6px 10px; border: 1px solid var(--border); background: var(--surface-alt); font-size: var(--fs-cell); }
+
+.actionsBar {
+  position: sticky; bottom: 0; z-index: 5; display: flex; gap: var(--space-3); align-items: center; justify-content: flex-end; flex-wrap: wrap;
+  background: var(--surface-alt); border-top: 1px solid var(--border-strong); padding: 10px var(--page-pad); margin: var(--space-5) calc(-1 * var(--page-pad)) calc(-1 * var(--page-pad));
+}
+
+/* incoming: scan-and-count panel beside the delivery-note progress */
+.countLayout { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.countLayout > :only-child { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .countLayout { grid-template-columns: minmax(0, 1fr); } }
+.scanned { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--success-solid); background: var(--success-tint); }
